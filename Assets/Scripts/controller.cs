@@ -3,62 +3,123 @@ using UnityEngine;
 public class Controller : MonoBehaviour
 {
     public WheelCollider[] wheels = new WheelCollider[4];
-    public GameObject[] wheelMesh = new GameObject[4];
+    public Transform[] wheelMeshes = new Transform[4];
 
     [Header("Movement")]
-    public float baseTorque;
-    public float steeringMax;
-    public float jumpForce;
+    public float motorTorque = 1500f;
+    public float maxSteerAngle = 30f;
+    public float brakeForce = 3000f;
 
-    [HideInInspector] public float currentTorque;
+    [Header("Stability")]
+    public float downforce = 80f;
+    public float maxAngularVelocity = 2f;
+    public float lateralGrip = 2.5f;
+
+    [Header("Jump")]
+    public float jumpForce = 7f;
 
     private Rigidbody rb;
-    
+
+    // ML / external input
+    private float externalInputForward = 0f;
+    private float externalInputTurn = 0f;
+    private bool useExternalInput = false;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        currentTorque = baseTorque;
-    }
-    
-    void Start()
-    {
-        rb = GetComponent<Rigidbody>();
 
-        // Lower the center of mass
-        rb.centerOfMass = new Vector3(0f, -0.8f, 0f);
+        // MASS SETTINGS
+        rb.centerOfMass = new Vector3(0, -0.5f, 0);
+
+        // Prevent crazy spinning
+        rb.maxAngularVelocity = maxAngularVelocity;
+
+        SetupWheelFriction();
+    }
+
+    void FixedUpdate()
+    {
+        float throttle;
+        float steer;
+
+        if (useExternalInput)
+        {
+            throttle = externalInputForward;
+            steer = externalInputTurn;
+        }
+        else
+        {
+            throttle = Input.GetAxis("Vertical");
+            steer = Input.GetAxis("Horizontal");
+        }
+
+        // SPEED-SENSITIVE STEERING
+        float speed = rb.linearVelocity.magnitude;
+        float steerLimit = Mathf.Lerp(maxSteerAngle, maxSteerAngle * 0.35f, speed / 40f);
+
+        // FRONT WHEELS STEER
+        wheels[0].steerAngle = steer * steerLimit;
+        wheels[1].steerAngle = steer * steerLimit;
+
+        // REAR WHEELS DRIVE
+        wheels[2].motorTorque = throttle * motorTorque;
+        wheels[3].motorTorque = throttle * motorTorque;
+
+        // BRAKE WHEN NO INPUT
+        bool braking = Mathf.Abs(throttle) < 0.1f;
+
+        foreach (WheelCollider wheel in wheels)
+        {
+            wheel.brakeTorque = braking ? brakeForce : 0f;
+        }
+
+        // EXTRA DOWNFORCE
+        rb.AddForce(-transform.up * downforce * speed);
+
+        // ANTI-SPIN ASSIST
+        StabilizeCar();
+
+        // OPTIONAL
+        // AnimateWheels();
+    }
+
+    void StabilizeCar()
+    {
+        // Reduce sideways sliding
+        Vector3 localVel = transform.InverseTransformDirection(rb.linearVelocity);
+
+        localVel.x *= 0.92f;
+
+        rb.linearVelocity = transform.TransformDirection(localVel);
+
+        // Reduce excessive spinning
+        Vector3 angVel = rb.angularVelocity;
+        angVel.y *= 0.9f;
+
+        rb.angularVelocity = angVel;
+    }
+
+    void SetupWheelFriction()
+    {
         foreach (WheelCollider wheel in wheels)
         {
             WheelFrictionCurve sideways = wheel.sidewaysFriction;
-            sideways.stiffness = 2.5f;   // default is 1
+
+            sideways.extremumSlip = 0.2f;
+            sideways.extremumValue = lateralGrip;
+
+            sideways.asymptoteSlip = 0.5f;
+            sideways.asymptoteValue = lateralGrip * 0.75f;
+
+            sideways.stiffness = 2.5f;
+
             wheel.sidewaysFriction = sideways;
 
             WheelFrictionCurve forward = wheel.forwardFriction;
-            forward.stiffness = 2f;
+            forward.stiffness = 1.8f;
             wheel.forwardFriction = forward;
-            
         }
-    }
-
-
-    private void FixedUpdate()
-    {
-        animateWheels();
-
-        float input = Input.GetAxis("Vertical");
-
-        foreach (WheelCollider wheel in wheels)
-        {
-            wheel.motorTorque = input * currentTorque;
-        }
-
-        float steer = Input.GetAxis("Horizontal");
-        for (int i = 0; i < 2; i++)
-        {
-            wheels[i].steerAngle = steer * steeringMax;
-        }
-        
-        //ApplyAntiRoll(wheels[0], wheels[1]); // front axle
-        //ApplyAntiRoll(wheels[2], wheels[3]); // rear axle
     }
 
     public void Jump()
@@ -66,7 +127,19 @@ public class Controller : MonoBehaviour
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
     }
 
-    void animateWheels()
+    public void SetInput(float forward, float turn)
+    {
+        externalInputForward = Mathf.Clamp(forward, -1f, 1f);
+        externalInputTurn = Mathf.Clamp(turn, -1f, 1f);
+        // Debug.Log($"Forward: {forward} Turn: {turn}");
+    }
+
+    public void SetUseExternalInput(bool enabled)
+    {
+        useExternalInput = enabled;
+    }
+
+    void AnimateWheels()
     {
         Vector3 pos;
         Quaternion rot;
@@ -74,38 +147,9 @@ public class Controller : MonoBehaviour
         for (int i = 0; i < wheels.Length; i++)
         {
             wheels[i].GetWorldPose(out pos, out rot);
-            wheelMesh[i].transform.position = pos;
-            wheelMesh[i].transform.rotation = rot;
+
+            wheelMeshes[i].position = pos;
+            wheelMeshes[i].rotation = rot;
         }
     }
-
-    void ApplyAntiRoll(WheelCollider left, WheelCollider right)
-    {
-        WheelHit hit;
-        float travelL = 1.0f;
-        float travelR = 1.0f;
-
-        bool groundedL = left.GetGroundHit(out hit);
-        if (groundedL)
-            travelL = (-left.transform.InverseTransformPoint(hit.point).y - left.radius) / left.suspensionDistance;
-
-        bool groundedR = right.GetGroundHit(out hit);
-        if (groundedR)
-            travelR = (-right.transform.InverseTransformPoint(hit.point).y - right.radius) / right.suspensionDistance;
-
-        float antiRollForce = (travelL - travelR) * 5000f;
-
-        if (groundedL)
-            GetComponent<Rigidbody>().AddForceAtPosition(
-                left.transform.up * -antiRollForce,
-                left.transform.position
-            );
-
-        if (groundedR)
-            GetComponent<Rigidbody>().AddForceAtPosition(
-                right.transform.up * antiRollForce,
-                right.transform.position
-            );
-    }
-
 }

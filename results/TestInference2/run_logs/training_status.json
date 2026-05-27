@@ -1,0 +1,65 @@
+{
+    "CarDriverInference": {
+        "checkpoints": [
+            {
+                "steps": 1499984,
+                "file_path": "results\\TestInference2\\CarDriverInference\\CarDriverInference-1499984.onnx",
+                "reward": 775.8555547793707,
+                "creation_time": 1779733291.795081,
+                "auxillary_file_paths": [
+                    "results\\TestInference2\\CarDriverInference\\CarDriverInference-1499984.pt"
+                ]
+            },
+            {
+                "steps": 1999984,
+                "file_path": "results\\TestInference2\\CarDriverInference\\CarDriverInference-1999984.onnx",
+                "reward": 903.5555549992455,
+                "creation_time": 1779734090.041522,
+                "auxillary_file_paths": [
+                    "results\\TestInference2\\CarDriverInference\\CarDriverInference-1999984.pt"
+                ]
+            },
+            {
+                "steps": 2499984,
+                "file_path": "results\\TestInference2\\CarDriverInference\\CarDriverInference-2499984.onnx",
+                "reward": 57.42218763960732,
+                "creation_time": 1779734891.7911441,
+                "auxillary_file_paths": [
+                    "results\\TestInference2\\CarDriverInference\\CarDriverInference-2499984.pt"
+                ]
+            },
+            {
+                "steps": 2999984,
+                "file_path": "results\\TestInference2\\CarDriverInference\\CarDriverInference-2999984.onnx",
+                "reward": 120.32217735052109,
+                "creation_time": 1779735702.0150924,
+                "auxillary_file_paths": [
+                    "results\\TestInference2\\CarDriverInference\\CarDriverInference-2999984.pt"
+                ]
+            },
+            {
+                "steps": 3013440,
+                "file_path": "results\\TestInference2\\CarDriverInference\\CarDriverInference-3013440.onnx",
+                "reward": null,
+                "creation_time": 1779735798.5128355,
+                "auxillary_file_paths": [
+                    "results\\TestInference2\\CarDriverInference\\CarDriverInference-3013440.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 3013440,
+            "file_path": "results\\TestInference2\\CarDriverInference.onnx",
+            "reward": null,
+            "creation_time": 1779735798.5128355,
+            "auxillary_file_paths": [
+                "results\\TestInference2\\CarDriverInference\\CarDriverInference-3013440.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

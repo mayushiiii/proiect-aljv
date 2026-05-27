@@ -1,0 +1,38 @@
+{
+    "CarDriverInference": {
+        "checkpoints": [
+            {
+                "steps": 499968,
+                "file_path": "results\\TestInference\\CarDriverInference\\CarDriverInference-499968.onnx",
+                "reward": null,
+                "creation_time": 1779729217.2682877,
+                "auxillary_file_paths": [
+                    "results\\TestInference\\CarDriverInference\\CarDriverInference-499968.pt"
+                ]
+            },
+            {
+                "steps": 500736,
+                "file_path": "results\\TestInference\\CarDriverInference\\CarDriverInference-500736.onnx",
+                "reward": null,
+                "creation_time": 1779729217.4295752,
+                "auxillary_file_paths": [
+                    "results\\TestInference\\CarDriverInference\\CarDriverInference-500736.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 500736,
+            "file_path": "results\\TestInference\\CarDriverInference.onnx",
+            "reward": null,
+            "creation_time": 1779729217.4295752,
+            "auxillary_file_paths": [
+                "results\\TestInference\\CarDriverInference\\CarDriverInference-500736.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

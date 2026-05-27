@@ -1,0 +1,94 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1779811554",
+        "python_version": "3.10.12 | packaged by Anaconda, Inc. | (main, Jul  5 2023, 19:01:18) [MSC v.1916 64 bit (AMD64)]",
+        "command_line_arguments": "C:\\Users\\Maria\\miniconda3\\envs\\mlagents\\Scripts\\mlagents-learn --run-id=TestInference3 config\\CarAgent.yaml --resume",
+        "mlagents_version": "1.1.0",
+        "mlagents_envs_version": "1.1.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "2.2.2+cu121",
+        "numpy_version": "1.23.5",
+        "end_time_seconds": "1779811597"
+    },
+    "total": 43.68723729997873,
+    "count": 1,
+    "self": 0.04275309992954135,
+    "children": {
+        "run_training.setup": {
+            "total": 0.1767524000024423,
+            "count": 1,
+            "self": 0.1767524000024423
+        },
+        "TrainerController.start_learning": {
+            "total": 43.46773180004675,
+            "count": 1,
+            "self": 0.0002670001704245806,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 42.36252489988692,
+                    "count": 1,
+                    "self": 41.67552109982353,
+                    "children": {
+                        "demo_to_buffer": {
+                            "total": 0.687003800063394,
+                            "count": 2,
+                            "self": 0.00019720010459423065,
+                            "children": {
+                                "load_demonstration": {
+                                    "total": 0.03399409994017333,
+                                    "count": 2,
+                                    "self": 0.03291659988462925,
+                                    "children": {
+                                        "read_file": {
+                                            "total": 0.0010775000555440784,
+                                            "count": 2,
+                                            "self": 0.0010775000555440784
+                                        }
+                                    }
+                                },
+                                "make_demo_buffer": {
+                                    "total": 0.6528125000186265,
+                                    "count": 2,
+                                    "self": 0.11361870006658137,
+                                    "children": {
+                                        "steps_from_proto": {
+                                            "total": 0.5391937999520451,
+                                            "count": 1596,
+                                            "self": 0.3252337995218113,
+                                            "children": {
+                                                "_process_rank_one_or_two_observation": {
+                                                    "total": 0.21396000043023378,
+                                                    "count": 6384,
+                                                    "self": 0.21396000043023378
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "trainer_threads": {
+                    "total": 2.700020559132099e-06,
+                    "count": 1,
+                    "self": 2.700020559132099e-06
+                },
+                "TrainerController._save_models": {
+                    "total": 1.1049371999688447,
+                    "count": 1,
+                    "self": 0.08956750005017966,
+                    "children": {
+                        "RLTrainer._checkpoint": {
+                            "total": 1.015369699918665,
+                            "count": 1,
+                            "self": 1.015369699918665
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

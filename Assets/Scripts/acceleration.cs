@@ -1,11 +1,12 @@
 using UnityEngine;
 
-public class acceleration : MonoBehaviour
+public class Acceleration : MonoBehaviour
 {
     private Controller car;
 
-    public float speedBoostTorque;
-    public float jumpBoostForce;
+    [Header("Boost Settings")]
+    public float speedBoostTorque = 3000f;
+    public float jumpBoostForce = 12f;
 
     private float defaultTorque;
     private float defaultJumpForce;
@@ -13,31 +14,45 @@ public class acceleration : MonoBehaviour
     private void Awake()
     {
         car = GetComponent<Controller>();
-        defaultTorque = car.baseTorque;
+
+        defaultTorque = car.motorTorque;
         defaultJumpForce = car.jumpForce;
     }
 
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log(other.name);
+
         switch (other.tag)
         {
             case "SpeedBoost":
-                car.currentTorque = speedBoostTorque;
+
+                // Increase engine power
+                car.motorTorque = speedBoostTorque;
+
                 break;
 
             case "JumpBoost":
+
+                // Temporary jump boost
                 car.jumpForce = jumpBoostForce;
+
+                // Trigger jump immediately
                 car.Jump();
+
                 break;
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("SpeedBoost") || other.CompareTag("JumpBoost"))
+        if (other.CompareTag("SpeedBoost"))
         {
-            car.currentTorque = defaultTorque;
+            car.motorTorque = defaultTorque;
+        }
+
+        if (other.CompareTag("JumpBoost"))
+        {
             car.jumpForce = defaultJumpForce;
         }
     }

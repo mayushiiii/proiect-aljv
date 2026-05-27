@@ -3261,7 +3261,7 @@ PrefabInstance:
       objectReference: {fileID: 223420730}
     - target: {fileID: 8982567310935689384, guid: 1b3b51ea8357a6341a674e7b7635bbd1, type: 3}
       propertyPath: m_Mass
-      value: 10
+      value: 1500
       objectReference: {fileID: 0}
     - target: {fileID: 8982567310935689384, guid: 1b3b51ea8357a6341a674e7b7635bbd1, type: 3}
       propertyPath: m_ImplicitCom
@@ -3277,7 +3277,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8982567310935689384, guid: 1b3b51ea8357a6341a674e7b7635bbd1, type: 3}
       propertyPath: m_CenterOfMass.y
-      value: -2
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

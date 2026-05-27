@@ -1,0 +1,65 @@
+{
+    "CarDriver": {
+        "checkpoints": [
+            {
+                "steps": 186348,
+                "file_path": "results\\test3\\CarDriver\\CarDriver-186348.onnx",
+                "reward": null,
+                "creation_time": 1777931201.0992618,
+                "auxillary_file_paths": [
+                    "results\\test3\\CarDriver\\CarDriver-186348.pt"
+                ]
+            },
+            {
+                "steps": 207084,
+                "file_path": "results\\test3\\CarDriver\\CarDriver-207084.onnx",
+                "reward": null,
+                "creation_time": 1777931353.1898108,
+                "auxillary_file_paths": [
+                    "results\\test3\\CarDriver\\CarDriver-207084.pt"
+                ]
+            },
+            {
+                "steps": 216300,
+                "file_path": "results\\test3\\CarDriver\\CarDriver-216300.onnx",
+                "reward": null,
+                "creation_time": 1777932118.3764777,
+                "auxillary_file_paths": [
+                    "results\\test3\\CarDriver\\CarDriver-216300.pt"
+                ]
+            },
+            {
+                "steps": 499948,
+                "file_path": "results\\test3\\CarDriver\\CarDriver-499948.onnx",
+                "reward": null,
+                "creation_time": 1777932515.7830317,
+                "auxillary_file_paths": [
+                    "results\\test3\\CarDriver\\CarDriver-499948.pt"
+                ]
+            },
+            {
+                "steps": 500268,
+                "file_path": "results\\test3\\CarDriver\\CarDriver-500268.onnx",
+                "reward": null,
+                "creation_time": 1777932515.852166,
+                "auxillary_file_paths": [
+                    "results\\test3\\CarDriver\\CarDriver-500268.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 500268,
+            "file_path": "results\\test3\\CarDriver.onnx",
+            "reward": null,
+            "creation_time": 1777932515.852166,
+            "auxillary_file_paths": [
+                "results\\test3\\CarDriver\\CarDriver-500268.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

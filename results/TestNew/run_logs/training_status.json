@@ -1,0 +1,51 @@
+{
+    "CarDriver": {
+        "checkpoints": [
+            {
+                "steps": 35350,
+                "file_path": "results\\TestNew\\CarDriver\\CarDriver-35350.onnx",
+                "reward": null,
+                "creation_time": 1779664453.865075,
+                "auxillary_file_paths": [
+                    "results\\TestNew\\CarDriver\\CarDriver-35350.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 35350,
+            "file_path": "results\\TestNew\\CarDriver.onnx",
+            "reward": null,
+            "creation_time": 1779664453.865075,
+            "auxillary_file_paths": [
+                "results\\TestNew\\CarDriver\\CarDriver-35350.pt"
+            ]
+        }
+    },
+    "CarDriverInference": {
+        "checkpoints": [
+            {
+                "steps": 10575,
+                "file_path": "results\\TestNew\\CarDriverInference\\CarDriverInference-10575.onnx",
+                "reward": null,
+                "creation_time": 1779664453.9676921,
+                "auxillary_file_paths": [
+                    "results\\TestNew\\CarDriverInference\\CarDriverInference-10575.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 10575,
+            "file_path": "results\\TestNew\\CarDriverInference.onnx",
+            "reward": null,
+            "creation_time": 1779664453.9676921,
+            "auxillary_file_paths": [
+                "results\\TestNew\\CarDriverInference\\CarDriverInference-10575.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

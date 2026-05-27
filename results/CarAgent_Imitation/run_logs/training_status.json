@@ -1,0 +1,29 @@
+{
+    "CarDriver": {
+        "checkpoints": [
+            {
+                "steps": 3280,
+                "file_path": "results\\CarAgent_Imitation\\CarDriver\\CarDriver-3280.onnx",
+                "reward": -10.000000685453415,
+                "creation_time": 1779661541.1404898,
+                "auxillary_file_paths": [
+                    "results\\CarAgent_Imitation\\CarDriver\\CarDriver-3280.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 3280,
+            "file_path": "results\\CarAgent_Imitation\\CarDriver.onnx",
+            "reward": -10.000000685453415,
+            "creation_time": 1779661541.1404898,
+            "auxillary_file_paths": [
+                "results\\CarAgent_Imitation\\CarDriver\\CarDriver-3280.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

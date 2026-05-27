@@ -1,64 +1,85 @@
-using System;
 using UnityEngine;
 
-public class cameracontroller : MonoBehaviour
+public class CameraController : MonoBehaviour
 {
-    public GameObject Player;
-    public float speed;
-    public float cameraXOffset;
-    public float cameraYOffset;
-    public float cameraAngle;
-    
+    public Transform player;
+
+    [Header("Follow Settings")]
+    public float followDistance = 6f;
+    public float height = 2.5f;
+
+    [Header("Smoothing")]
+    public float positionSmoothSpeed = 8f;
+    public float rotationSmoothSpeed = 5f;
+
+    [Header("Look Settings")]
+    public float lookAheadDistance = 4f;
+
+    private Rigidbody playerRb;
+
     private void Awake()
     {
-        Player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null)
+        {
+            GameObject obj = GameObject.FindGameObjectWithTag("Player");
+
+            if (obj != null)
+                player = obj.transform;
+        }
+
+        if (player != null)
+            playerRb = player.GetComponent<Rigidbody>();
     }
 
-    private void FixedUpdate()
+    void LateUpdate()
     {
-        followPlayer();
+        if (player == null)
+            return;
+
+        FollowCamera();
     }
 
-    void followPlayer()
+    void FollowCamera()
     {
-        // Offset relative to the player's facing direction
-        Vector3 offset = Player.transform.rotation *
-                         new Vector3(0f, cameraYOffset, cameraXOffset);
+        // Use velocity direction when moving
+        Vector3 moveDirection = player.forward;
 
-        Vector3 desiredPosition = Player.transform.position + offset;
+        if (playerRb != null && playerRb.linearVelocity.magnitude > 2f)
+        {
+            moveDirection = playerRb.linearVelocity.normalized;
+        }
 
-        // Smooth follow
+        // Ignore vertical movement
+        moveDirection.y = 0f;
+        moveDirection.Normalize();
+
+        // Desired camera position
+        Vector3 desiredPosition =
+            player.position
+            - moveDirection * followDistance
+            + Vector3.up * height;
+
+        // Smooth movement
         transform.position = Vector3.Lerp(
             transform.position,
             desiredPosition,
-            speed * Time.deltaTime
+            positionSmoothSpeed * Time.deltaTime
         );
 
-        // X = camera tilt, Y = player direction
-        Quaternion desiredRotation = Quaternion.Euler(
-            cameraAngle,                          // X axis (pitch)
-            Player.transform.eulerAngles.y,       // Y axis (yaw)
-            0f
-        );
+        // Look slightly ahead of the car
+        Vector3 lookTarget =
+            player.position
+            + moveDirection * lookAheadDistance
+            + Vector3.up * 1.5f;
 
-        transform.rotation = Quaternion.Lerp(
+        Quaternion targetRotation =
+            Quaternion.LookRotation(lookTarget - transform.position);
+
+        // Smooth rotation
+        transform.rotation = Quaternion.Slerp(
             transform.rotation,
-            desiredRotation,
-            speed * Time.deltaTime
+            targetRotation,
+            rotationSmoothSpeed * Time.deltaTime
         );
-    }
-
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

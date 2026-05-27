@@ -1,0 +1,11 @@
+Model Information:
+* title:	Race Track
+* source:	https://sketchfab.com/3d-models/race-track-6464b56cc3624b4dbf2845cd9c61ae29
+* author:	ReliefRain (https://sketchfab.com/ReliefRain)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Race Track" (https://sketchfab.com/3d-models/race-track-6464b56cc3624b4dbf2845cd9c61ae29) by ReliefRain (https://sketchfab.com/ReliefRain) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

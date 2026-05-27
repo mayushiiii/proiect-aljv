@@ -1,0 +1,38 @@
+{
+    "CarDriver7": {
+        "checkpoints": [
+            {
+                "steps": 499968,
+                "file_path": "results\\Test8\\CarDriver7\\CarDriver7-499968.onnx",
+                "reward": null,
+                "creation_time": 1779379409.4983304,
+                "auxillary_file_paths": [
+                    "results\\Test8\\CarDriver7\\CarDriver7-499968.pt"
+                ]
+            },
+            {
+                "steps": 500736,
+                "file_path": "results\\Test8\\CarDriver7\\CarDriver7-500736.onnx",
+                "reward": null,
+                "creation_time": 1779379409.7338133,
+                "auxillary_file_paths": [
+                    "results\\Test8\\CarDriver7\\CarDriver7-500736.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 500736,
+            "file_path": "results\\Test8\\CarDriver7.onnx",
+            "reward": null,
+            "creation_time": 1779379409.7338133,
+            "auxillary_file_paths": [
+                "results\\Test8\\CarDriver7\\CarDriver7-500736.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}
